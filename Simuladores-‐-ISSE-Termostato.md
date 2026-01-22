@@ -1,4 +1,4 @@
-[DISENO_PROYECTO_SIMULADORES.md](../../PycharmProjects/simapp_termostato/DISENO_PROYECTO_SIMULADORES.md)# ISSE_Simuladores
+# ISSE_Simuladores
 
 Simuladores HIL (Hardware-in-the-Loop) para testing del sistema ISSE_Termostato en Raspberry Pi.
 
@@ -91,6 +91,11 @@ Cada producto mantiene estándares de calidad:
 - Complejidad Ciclomática promedio ≤ 10
 - Índice de Mantenibilidad > 20
 - Pylint Score ≥ 8.0
+
+## Simuladores
+
+- [Simulador de Temperatura](README-simulador-temperatura)
+- [Simulador de Batería](README-simulador-batería)
 
 ## Autor
 
