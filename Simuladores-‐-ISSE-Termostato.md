@@ -8,29 +8,34 @@ Conjunto de aplicaciones desktop PyQt6 que simulan sensores y proporcionan inter
 
 ## Arquitectura
 
-```
-┌─────────────────────────────────────────────────────┐
-│  Desktop (Mac/PC)                                   │
-│                                                     │
-│  ┌──────────────┐  ┌──────────────┐                │
-│  │  Simulador   │  │  Simulador   │                │
-│  │  Temperatura │  │  Batería     │                │
-│  └──────┬───────┘  └──────┬───────┘                │
-│         │ :14001          │ :14002                 │
-│         └────────┬────────┘                        │
-│                  │                                 │
-│  ┌───────────────┴───────────────┐                 │
-│  │      UX Termostato            │                 │
-│  │      :14003 / :14004          │                 │
-│  └───────────────┬───────────────┘                 │
-└──────────────────┼─────────────────────────────────┘
-                   │ TCP/IP
-                   ▼
-┌─────────────────────────────────────────────────────┐
-│  Raspberry Pi - ISSE_Termostato                     │
-│  Servidores: 14001, 14002 | Clientes: 14003, 14004  │
-└─────────────────────────────────────────────────────┘
-```
+```mermaid
+  graph TD
+    %% Definicion de Nodos Fisicos
+    subgraph Desktop ["🖥️ Escritorio (Mac/PC)"]
+        direction TB
+        subgraph SimEnv ["Entorno de Simulacion"]
+            ST["<b>Simulador Temperatura</b><br/>(TCP Server :14001)"]
+            SB["<b>Simulador Batería</b><br/>(TCP Server :14002)"]
+            UX["<b>UX Termostato</b><br/>(TCP Server :14003/4)"]
+        end
+    end
+
+    subgraph RPi ["🍓 Raspberry Pi"]
+        subgraph OS ["Raspbian OS"]
+            App["<b>ISSE_Termostato</b><br/>(TCP Client)"]
+        end
+    end
+
+    %% Definición de Conexiones (Flujo de Solicitud)
+    App -- "Socket Puro" --> ST
+    App -- "Socket Puro" --> SB
+    App -- "Socket Puro" --> UX
+
+    %% Estilos para mayor claridad visual
+    style Desktop fill:#f5f5f5,stroke:#333,stroke-width:2px
+    style RPi fill:#fff0f0,stroke:#d00,stroke-width:2px
+    style App fill:#fff,stroke:#333,stroke-width:1px
+``` 
 
 ## Productos
 
